@@ -21,3 +21,5 @@ También queda disponible `/api/brief`.
 - El ranking es una heurística inicial, no un modelo semántico de IA. Agrupa titulares parecidos y pondera actualidad, corroboración, longitud del título y peso de la fuente.
 - La función consulta los feeds al recibir una solicitud y aplica caché HTTP de 5 minutos. Para producción conviene agregar almacenamiento persistente y una tarea programada.
 - No reemplaza ni modifica por sí sola el código de la PWA. Para que la PWA consuma este endpoint hay que modificar su JavaScript y volver a publicarla.
+
+- Actualización de configuración del backend.
