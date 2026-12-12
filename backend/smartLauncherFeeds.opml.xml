@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="1.0">
+<head>
+<title>Your Feed List</title>
+</head>
+<body>
+<outline text="Sports">
+<outline text="&quot;English Premier League&quot; - Google News" type="rss" xmlUrl="https://news.google.com/rss/search?q=English+Premier+League&amp;hl=en-US&amp;gl=US&amp;ceid=US:en"/>
+<outline text="Autosport.com - All - Stories" type="rss" xmlUrl="https://www.autosport.com/rss/google/"/>
+<outline text="Formula 1 - The Race" type="rss" xmlUrl="https://www.the-race.com/category/formula-1/rss/"/>
+<outline text="Latest F1 News, Results, Standings and Race Schedule" type="rss" xmlUrl="https://www.gpfans.com/en/rss.xml"/>
+<outline text="Le Mans WEC Articles | RACER" type="rss" xmlUrl="https://racer.com/category/sports-cars/le-mans-wec/feed"/>
+<outline text="Motorsport.com - IMSA - Stories" type="rss" xmlUrl="https://www.motorsport.com/rss/indycar/news/"/>
+<outline text="RacingNews365" type="rss" xmlUrl="https://racingnews365.com/feed/news.xml"/>
+<outline text="SkySports | News" type="rss" xmlUrl="https://www.skysports.com/rss/11661"/>
+<outline text="www.ole.com.ar - Home" type="rss" xmlUrl="https://www.ole.com.ar/rss/ultimas-noticias"/>
+</outline>
+<outline text="News">
+<outline text="Agencia Noticias Argentinas" type="rss" xmlUrl="https://noticiasargentinas.com/rss.xml"/>
+<outline text="NASA Science" type="rss" xmlUrl="https://science.nasa.gov/feed/"/>
+<outline text="Noticias de la Zona Norte del Conurbano" type="rss" xmlUrl="https://www.quepasaweb.com.ar/category/zona-norte/feed/"/>
+<outline text="RT World News" type="rss" xmlUrl="https://www.rt.com/rss/news"/>
+</outline>
+<outline text="Science">
+<outline text="Latest from Space.com" type="rss" xmlUrl="https://www.space.com/feeds.xml"/>
+<outline text="Phys.org - latest science and technology news stories" type="rss" xmlUrl="https://phys.org/rss-feed/"/>
+<outline text="Space Daily" type="rss" xmlUrl="https://spacedaily.com/feed/"/>
+</outline>
+</body>
+</opml>

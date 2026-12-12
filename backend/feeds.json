@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Google News – Premier League",
+    "category": "Fútbol",
+    "url": "https://news.google.com/rss/search?q=English+Premier+League&hl=en-US&gl=US&ceid=US:en",
+    "weight": 1.0
+  },
+  {
+    "name": "Autosport",
+    "category": "Automovilismo",
+    "url": "https://www.autosport.com/rss/google/",
+    "weight": 1.0
+  },
+  {
+    "name": "The Race – Formula 1",
+    "category": "Automovilismo",
+    "url": "https://www.the-race.com/category/formula-1/rss/",
+    "weight": 1.0
+  },
+  {
+    "name": "GPFans",
+    "category": "Automovilismo",
+    "url": "https://www.gpfans.com/en/rss.xml",
+    "weight": 0.95
+  },
+  {
+    "name": "RACER – Le Mans/WEC",
+    "category": "Automovilismo",
+    "url": "https://racer.com/category/sports-cars/le-mans-wec/feed",
+    "weight": 0.95
+  },
+  {
+    "name": "Motorsport.com – IndyCar",
+    "category": "Automovilismo",
+    "url": "https://www.motorsport.com/rss/indycar/news/",
+    "weight": 0.95
+  },
+  {
+    "name": "RacingNews365",
+    "category": "Automovilismo",
+    "url": "https://racingnews365.com/feed/news.xml",
+    "weight": 0.95
+  },
+  {
+    "name": "Sky Sports",
+    "category": "Deportes",
+    "url": "https://www.skysports.com/rss/11661",
+    "weight": 0.95
+  },
+  {
+    "name": "Olé",
+    "category": "Deportes",
+    "url": "https://www.ole.com.ar/rss/ultimas-noticias",
+    "weight": 1.0
+  },
+  {
+    "name": "Noticias Argentinas",
+    "category": "Argentina",
+    "url": "https://noticiasargentinas.com/rss.xml",
+    "weight": 1.0
+  },
+  {
+    "name": "NASA Science",
+    "category": "Ciencia y espacio",
+    "url": "https://science.nasa.gov/feed/",
+    "weight": 1.0
+  },
+  {
+    "name": "Qué Pasa Web – Zona Norte",
+    "category": "Zona Norte",
+    "url": "https://www.quepasaweb.com.ar/category/zona-norte/feed/",
+    "weight": 1.0
+  },
+  {
+    "name": "RT World News",
+    "category": "Internacional",
+    "url": "https://www.rt.com/rss/news",
+    "weight": 0.85
+  },
+  {
+    "name": "Space.com",
+    "category": "Ciencia y espacio",
+    "url": "https://www.space.com/feeds.xml",
+    "weight": 0.95
+  },
+  {
+    "name": "Phys.org",
+    "category": "Ciencia y tecnología",
+    "url": "https://phys.org/rss-feed/",
+    "weight": 0.95
+  },
+  {
+    "name": "Space Daily",
+    "category": "Ciencia y espacio",
+    "url": "https://spacedaily.com/feed/",
+    "weight": 0.9
+  }
+]
