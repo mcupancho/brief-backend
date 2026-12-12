@@ -6,7 +6,7 @@ const parser = new Parser({
   timeout: 7000,
   headers: { "User-Agent": "BriefNews/1.0 (+RSS reader)" }
 });
-const FEEDS = JSON.parse(fs.readFileSync(path.join(__dirname, "../../feeds.json"), "utf8"));
+const FEEDS = require("../../feeds.json");
 
 function cleanText(value = "") {
   return String(value).replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ")
