@@ -1,91 +1,70 @@
-# Brief — motor editorial v0.5 (API 1.1.0)
+# Brief 0.6 — recopilador híbrido (API 1.2.0)
 
-## Publicar una sola vez, en el proyecto que ya funciona
+## Instalar sobre el backend que ya existe
 
-1. Conservá el respaldo de tu repositorio. No borres la app Android ni el proyecto de Netlify.
-2. Descomprimí el ZIP. Contiene solamente la carpeta `backend` (no toca Android).
-3. En GitHub, abrí **la raíz** de `mcupancho/brief-backend`, en la rama `main`.
-4. Usá **Add file → Upload files** y arrastrá la carpeta `backend` descomprimida. Confirmá
-   que la lista de rutas empiece por `backend/`, no por `backend/backend/`.
-   Los archivos existentes se actualizan en el mismo lugar. No subas el ZIP ni node_modules.
-5. Hacé un único commit: **Brief v0.5 — motor editorial**.
-6. Esperá a que Netlify publique ese commit (Live). Mantené la base directory en
-   `backend`, Node 24 y las demás opciones actuales. No crees otro sitio, ni cambies la URL.
-   Netlify instalará la nueva dependencia de almacenamiento desde package.json / package-lock.json.
+1. Descomprimí el ZIP. En GitHub abrí la raíz de `mcupancho/brief-backend`, rama main.
+2. Add file → Upload files: arrastrá la carpeta `backend` descomprimida (no el ZIP).
+   Las rutas deben empezar por `backend/`, nunca por `backend/backend/`.
+3. Hacé un único commit: **Brief 0.6 — recopilación híbrida y refresh manual**.
+4. Esperá que Netlify indique Published / Live. Conservá la base de build `backend`, Node 24, la URL y el sitio actuales.
+5. Abrí:
+   https://brief-backend.netlify.app/.netlify/functions/brief?mode=today&refresh=1
+   Verificá `apiVersion: "1.2.0"`, `feedsConfigured: 24`, `archive: "persistent"` e `items`.
+   La cantidad que responde puede ser menor si un proveedor no está disponible.
+6. Probá el archivo:
+   https://brief-backend.netlify.app/.netlify/functions/brief?mode=latest&limit=100
+7. Después instalá Brief Android 0.6. No cambies la URL.
 
-## Probar
+## Qué cambia
 
-- Portada diaria:
-  https://brief-backend.netlify.app/.netlify/functions/brief?mode=today
-- Cronológico:
-  https://brief-backend.netlify.app/.netlify/functions/brief?mode=latest&limit=50
-- Compatibilidad con la app actual:
-  https://brief-backend.netlify.app/.netlify/functions/brief?limit=30
-
-En la respuesta, verificá que `archive` sea `persistent`, que `feedsConfigured` sea 16
-y que haya noticias en `items`. Si `archive` es `unavailable`, hay que revisar los logs
-de la función antes de decir que la memoria funciona. El API se mantiene operativo
-con datos de la consulta si no puede leer/escribir Blobs. `day` usa hora de Buenos Aires.
-
-Si el deploy falla, no hagas nuevos commits a ciegas: revisá el Deploy log. Si ya
-publicó pero devuelve un error, revisá los logs de la función. Podés volver a publicar
-el deploy anterior desde Netlify.
+- Se mantienen las 16 entradas anteriores. Se agregan 5 consultas temáticas de Google News
+  (Argentina, internacional, tecnología, música y Zona Norte) y 3 mapas de noticias web
+  publicados directamente por La Nación, Perfil y Ámbito.
+- Los mapas XML de noticias aportan título, vínculo directo, fecha y, si existe, imagen.
+  No se descarga el texto de cada noticia, no se eluden paywalls ni se inventan resúmenes.
+  Se excluyen secciones fuera del interés editorial, con límite de 25 artículos por mapa
+  y 10 por temática. Las búsquedas aportan hasta 18 artículos y 4 por editor.
+- Cada fuente de búsqueda muestra el editor real informado por Google; conserva el campo
+  `feed` para las preferencias de Brief. Se quita el sufijo redundante del titular.
+  Las búsquedas sirven para uso personal, no comercial; no se supone una API oficial con SLA.
+- Noticias Argentinas y los sitios generalistas se clasifican por la sección de la URL
+  (o categoría RSS explícita cuando no se reconoce la sección), no por país del editor.
+  Una sección desconocida queda en Actualidad. Los artículos ya archivados se reclasifican.
+  Las secciones de los medios y las búsquedas pueden tener errores editoriales; no es un clasificador semántico.
+- Para el mismo título y editor, se prefiere el enlace directo al duplicado de Google.
+  Las coincidencias de titulares parecidos alimentan Hoy. Como antes, los enlaces de Google
+  no suman como medios independientes verificados; el puntaje y agrupamiento son aproximados.
+- Se conserva la memoria de 48 horas de Netlify Blobs, hasta 2.500 artículos y 4 MiB.
+  Sin cambios de clave persistente ni borrado de historial. El primer acceso tras desplegar
+  esta versión vuelve a consultar las fuentes aunque haya un snapshot anterior reciente.
 
 ## API
 
-Misma ruta y campos de artículos que la versión anterior. Los clientes viejos pueden
-ignorar propiedades adicionales.
-
 | Parámetro | Resultado |
 |---|---|
-| sin mode / mode=ranked | Hasta 30 por defecto (máx. 50); primero los titulares de Hoy, después noticias recientes adicionales, agrupadas |
-| mode=today | Hasta 15 acontecimientos publicados hoy, agrupados y ordenados por relevancia |
-| mode=latest | Últimos artículos de las últimas 48 h, por fecha descendente, sin agrupar por acontecimiento |
-| limit | Cantidad por página (today máx. 15, latest máx. 100) |
-| offset | Paginación solo de latest; continuar con nextOffset hasta null |
+| sin mode / ranked | Hasta 30 por defecto (máx. 50), priorizando Hoy |
+| mode=today | Hasta 15 titulares agrupados y diversos del día en Buenos Aires |
+| mode=latest | Archivo cronológico |
+| limit | Hasta 15 en today, 100 en latest |
+| offset | Siguiente página de latest; usar nextOffset hasta null |
+| refresh=1 | Consulta manual (solo primera página), evita caché HTTP, revisa proveedores si pasaron 5 min desde el último intento |
 
-`coverageCount` es una aproximación basada en dominios distintos, no prueba de
-independencia editorial. `relatedSources` y `relatedArticles` permiten examinar otras
-coberturas (máximo 8 enlaces asociados). El agregador de Google no suma como medio
-independiente. `score` es la puntuación base: 48% cobertura, 37% actualidad con caída
-gradual en 48 horas, 15% peso de la fuente ya existente. La selección aplica además
-penalizaciones suaves por concentración temática y por fuente. No se usa longitud
-del titular, clics, permanencia, publicidad ni perfiles ocultos.
+Las consultas automáticas conservan 30 minutos de caché de proveedores; la manual
+puede volver a consultarlos a partir de 5 minutos. Si se toca el botón antes, se
+devuelve la misma edición sin volver a consultar cada sitio. Se mantiene el horario real
+de generación de la edición. La app muestra aparte la hora de consulta del widget.
+No se agrega un cron ni un servicio pago. El backend público usa recursos de Netlify:
+más fuentes y actualizaciones pueden consumir más créditos; revisá el plan y las métricas.
+El límite de consultas reutiliza el snapshot persistente, no es un sistema de seguridad
+contra abuso público ni garantiza que solicitudes concurrentes no consulten a la vez.
 
-## Memoria y recursos
+En un fallo total se conserva la historia mientras sea válida; sin historia devuelve 503.
+Los medios pueden cambiar sus mapas, filtros o disponibilidad. Los artículos de búsqueda
+pueden abrir primero Google News y redirigir al sitio original. No traducimos noticias.
 
-Se guarda un snapshot de todo el sitio (no uno por deploy) con Netlify Blobs.
-Retención móvil de hasta 48 horas, con topes de 2.500 artículos y 4 MiB.
-No se retroalimentan datos anteriores a la primera consulta exitosa: la memoria
-crece con las consultas. Se capturan hasta 35 artículos por feed y se refrescan
-las fuentes al primer acceso tras 30 minutos, no por cada solicitud.
-No se agrega otra tarea programada: se aprovecha la actualización Android
-existente. Si el sistema demora o suspende el worker, pueden faltar noticias
-que desaparezcan del RSS antes de la siguiente consulta. El refresh manual
-también respeta esa ventana. La API es pública y Netlify puede cobrar créditos
-por solicitudes, computación y otros recursos según el plan; no se garantiza costo cero.
-La caché HTTP es de 60 segundos. En un fallo total se mantiene historia válida
-(si existe); de no haber datos devuelve 503 para que Android conserve su copia local.
+## Validación
 
-## Limitaciones
-
-- Heurística textual: puede agrupar mal dos noticias similares o no relacionar
-  titulares redactados de forma diferente, especialmente en español e inglés.
-- No traduce ni genera titulares, ni determina la importancia real de un hecho.
-  La portada está limitada por las fuentes seleccionadas. Con una sola fuente de
-  Argentina y otra internacional no se puede medir cobertura plural de esos ámbitos.
-- Los artículos sin fecha válida no aparecen en Hoy; se conservan al final del modo
-  cronológico, con retención desde su primera captura.
-- Esta actualización no incluye todavía una UI para los tres modos, personalización
-  de intereses, ni cambios del widget. La app instalada mantiene la ruta actual y
-  recibe el modo ranked, de hasta 30 titulares.
-- Comprobado con Node 24 y pruebas locales de ranking, persistencia simulada,
-  concurrencia y una muestra RSS: 10 pruebas aprobadas. También se verificó el
-  bundle esbuild y una ejecución con el SDK real de Blobs y respuestas de red
-  simuladas. Falta probar el runtime de Netlify y feeds reales.
-
-## Desarrollo
-
-Node.js 22.12 o superior (recomendado 24). Ejecutar `npm ci` y `npm test`.
-Para probar localmente con Blobs, usar Netlify Dev vinculado al proyecto.
-Documentación: https://docs.netlify.com/build/data-and-storage/netlify-blobs/
+Se probaron los tres mapas y las cinco consultas nuevas con XML real descargado.
+Pruebas locales con Node 24: clasificación, mapas, atribución, deduplicación, caché manual,
+persistencia simulada, fallos, modos y concurrencia. Ejecutar `npm ci && npm test`.
+La prueba de integración con el runtime real de Netlify requiere publicar.

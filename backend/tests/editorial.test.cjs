@@ -90,13 +90,13 @@ test("legacy client, cooldown, persistence across handlers and transient outage"
   const first=await get(run(),{limit:"30"});
   assert.equal(first.items[0].id,"a");
   assert.equal(first.archive,"persistent");
-  assert.equal(polls,16);
+  assert.equal(polls,feeds.length);
   await get(run(),{mode:"today"});
-  assert.equal(polls,16);
+  assert.equal(polls,feeds.length);
   clock=now;
   const result=await get(run(),{mode:"today"});
   assert.equal(result.items.length,2);
-  assert.equal(polls,32);
+  assert.equal(polls,2*feeds.length);
   const latest=await get(run(),{mode:"latest",limit:"1",offset:"1"});
   assert.equal(latest.items[0].id,"a");
   clock+=31*60000; failed=true;
@@ -156,4 +156,81 @@ test("native Request/Response adapter preserves URL parameters, status and CORS"
   assert.equal((await res.json()).items[0].id,"a");
   const cors=await handler(new Request("https://test.invalid/.netlify/functions/brief",{method:"OPTIONS"}));
   assert.equal(cors.status,204);
+});
+
+test("generalist article sections fix archived Argentina mislabels without discarding articles", () => {
+  const a = story("a", argentina, 3, "Noticia sobre Rusia", "noticiasargentinas.com/internacionales");
+  const b = story("b", argentina, 2, "Noticia sobre Crimea", "noticiasargentinas.com/internacionales");
+  const c = story("c", argentina, 1, "Medida del Gobierno argentino", "noticiasargentinas.com/politica");
+  const d = story("d", argentina, 1, "Una noticia de sección desconocida", "noticiasargentinas.com/otros");
+  for (const x of [a,b,c,d]) x.category="Argentina";
+  const result=mergeHistory([a,b,c,d],[],now);
+  assert.equal(result.find(x=>x.id==="a").category,"Internacional");
+  assert.equal(result.find(x=>x.id==="b").category,"Internacional");
+  assert.equal(result.find(x=>x.id==="c").category,"Argentina");
+  assert.equal(result.find(x=>x.id==="d").category,"Actualidad");
+});
+test("news sitemap retrieves direct URLs, dates, titles and images; ignores non-news and wrong hosts", async () => {
+  const f=feeds.find(x=>x.name==="La Nación");
+  const row=(path,title,time)=>`<url><loc>${path}</loc><news:news><news:publication_date>${time}</news:publication_date><news:title>${title}</news:title></news:news><image:image><image:loc>https://example.com/photo.jpg</image:loc></image:image></url>`;
+  const xml=`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  ${row("https://www.lanacion.com.ar/el-mundo/a","Noticias internacionales","2026-12-23T22:00:00Z")}
+  ${row("https://www.lanacion.com.ar/politica/b","Noticias nacionales","2026-12-23T21:00:00Z")}
+  ${row("https://www.lanacion.com.ar/horoscopo/z","Ruido","2026-12-23T22:00:00Z")}
+  ${row("https://other.invalid/politica/z","Otro host","2026-12-23T22:00:00Z")}
+  ${row("https://www.lanacion.com.ar/politica/old","Fecha antigua","2026-12-20T22:00:00Z")}
+  </urlset>`;
+  const items=await editorial.parseSitemap(f,xml,now);
+  assert.deepEqual(items.map(x=>x.category),["Internacional","Argentina"]);
+  assert.equal(items[0].source,"La Nación");
+  assert.equal(items[0].imageUrl,"https://example.com/photo.jpg");
+  assert.equal(items[0].summary,"");
+});
+test("Google search displays actual publisher, no invented summary, prefers same-title direct link",async()=>{
+  const f=feeds.find(x=>x.name==="Google News – Internacional");
+  const direct=feeds.find(x=>x.name==="La Nación");
+  const old=global.fetch;
+  global.fetch=async()=>new Response(`<rss version="2.0"><channel><title>Google News</title>
+    <item><title>Noticia internacional de prueba - La Nación</title><link>https://news.google.com/rss/articles/abc</link><pubDate>Wed, 23 Dec 2026 22:30:00 GMT</pubDate>
+    <source url="https://www.lanacion.com.ar/">La Nación</source><description>Otro título</description></item>
+    </channel></rss>`);
+  try {
+    const res=await editorial.fetchFeed(f,now);
+    const x=res.items[0];
+    assert.equal(x.source,"La Nación");
+    assert.equal(x.sourceDomain,"lanacion.com.ar");
+    assert.equal(x.title,"Noticia internacional de prueba");
+    assert.equal(x.feed,f.name);
+    assert.equal(x.summary,"");
+    const a=story("a",direct,1,x.title,"www.lanacion.com.ar/el-mundo");
+    const h=mergeHistory([], [x,a],now);
+    assert.deepEqual(h.map(v=>v.id),["a"]);
+    const publicItems=edition(mergeHistory([], [x],now),now,"today",15).items;
+    assert.equal(publicItems[0].feed,f.name);
+    assert.ok(!("sourceDomain" in publicItems[0]));
+    assert.equal(publicItems[0].coverageCount,0);
+  } finally {global.fetch=old;}
+});
+test("manual consultation refreshes after 5 min, automatic stays at 30 min, and manual HTTP is not cached",async()=>{
+  const store=memoryStore();
+  let t=now, polls=0;
+  const a=story("a",argentina,1,"Noticia nacional","noticiasargentinas.com/politica");
+  const h=createHandler({openStore:async()=>store,clock:()=>t,load:async f=>{
+    polls++; return {ok:true,items:f===argentina?[a]:[]};
+  }});
+  const get=async(q={})=>h({queryStringParameters:q});
+  const first=await get();
+  t+=4*60000;
+  const early=await get({mode:"today",refresh:"1"});
+  assert.equal(early.headers["Cache-Control"],"no-store");
+  assert.equal(polls,feeds.length);
+  assert.equal(JSON.parse(early.body).generatedAt,JSON.parse(first.body).generatedAt);
+  t+=2*60000;
+  await get({mode:"today"});
+  assert.equal(polls,feeds.length);
+  const forced=await get({mode:"today",refresh:"1"});
+  assert.equal(polls,2*feeds.length);
+  assert.notEqual(JSON.parse(forced.body).generatedAt,JSON.parse(first.body).generatedAt);
+  await get({mode:"today",refresh:"1"});
+  assert.equal(polls,2*feeds.length);
 });

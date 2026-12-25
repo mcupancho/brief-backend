@@ -3,7 +3,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  external_node_modules = ["rss-parser", "@netlify/blobs"]
+  external_node_modules = ["rss-parser", "@netlify/blobs", "xml2js"]
 
 [[redirects]]
   from = "/api/brief"

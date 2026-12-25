@@ -3,7 +3,8 @@
     "name": "Google News – Premier League",
     "category": "Fútbol",
     "url": "https://news.google.com/rss/search?q=English+Premier+League&hl=en-US&gl=US&ceid=US:en",
-    "weight": 1.0
+    "weight": 1.0,
+    "kind": "search"
   },
   {
     "name": "Autosport",
@@ -55,9 +56,10 @@
   },
   {
     "name": "Noticias Argentinas",
-    "category": "Argentina",
+    "category": "Actualidad",
     "url": "https://noticiasargentinas.com/rss.xml",
-    "weight": 1.0
+    "weight": 1.0,
+    "generalist": true
   },
   {
     "name": "NASA Science",
@@ -94,5 +96,64 @@
     "category": "Ciencia y espacio",
     "url": "https://spacedaily.com/feed/",
     "weight": 0.9
+  },
+  {
+    "name": "Google News – Argentina",
+    "category": "Argentina",
+    "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=es-419&gl=AR&ceid=AR:es-419",
+    "weight": 0.88,
+    "kind": "search"
+  },
+  {
+    "name": "Google News – Internacional",
+    "category": "Internacional",
+    "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=es-419&gl=AR&ceid=AR:es-419",
+    "weight": 0.88,
+    "kind": "search"
+  },
+  {
+    "name": "Google News – Tecnología",
+    "category": "Ciencia y tecnología",
+    "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+    "weight": 0.87,
+    "kind": "search"
+  },
+  {
+    "name": "Google News – Música",
+    "category": "Música",
+    "url": "https://news.google.com/rss/search?q=%28album+OR+tour+OR+festival+OR+music%29+%28site%3Anme.com+OR+site%3Arollingstone.com+OR+site%3Abillboard.com+OR+site%3Apitchfork.com+OR+site%3Astereogum.com+OR+site%3Aindiehoy.com%29+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
+    "weight": 0.86,
+    "kind": "search"
+  },
+  {
+    "name": "Google News – Zona Norte",
+    "category": "Zona Norte",
+    "url": "https://news.google.com/rss/search?q=%28%22San+Isidro%22+OR+%22Vicente+L%C3%B3pez%22+OR+Tigre+OR+%22San+Fernando%22%29+%28%22Buenos+Aires%22+OR+municipio%29+when%3A2d&hl=es-419&gl=AR&ceid=AR:es-419",
+    "weight": 0.87,
+    "kind": "search"
+  },
+  {
+    "name": "La Nación",
+    "category": "Actualidad",
+    "url": "https://www.lanacion.com.ar/sitemap-news.xml",
+    "weight": 0.95,
+    "kind": "sitemap",
+    "generalist": true
+  },
+  {
+    "name": "Perfil",
+    "category": "Actualidad",
+    "url": "https://www.perfil.com/sitemap/news.xml",
+    "weight": 0.95,
+    "kind": "sitemap",
+    "generalist": true
+  },
+  {
+    "name": "Ámbito",
+    "category": "Actualidad",
+    "url": "https://www.ambito.com/sitemap-news.xml",
+    "weight": 0.95,
+    "kind": "sitemap",
+    "generalist": true
   }
 ]
