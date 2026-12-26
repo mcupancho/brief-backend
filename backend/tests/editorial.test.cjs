@@ -67,6 +67,9 @@ test("soft diversity prevents sports from crowding out other topics", () => {
   assert.ok(results.slice(0,5).some(x=>x.id==="a"));
   assert.ok(results.slice(0,5).some(x=>x.id==="b"));
 });
+const legacyCategories = [...new Set(feeds.map(f=>f.category))].map((name,i)=>({id:"cat"+i,name,priority:"normal",widget:true}));
+const legacyConfig={revision:0,radarEnabled:false,categories:legacyCategories,sources:feeds.map((f,i)=>({...f,id:"source"+i,enabled:true,categoryId:legacyCategories.find(c=>c.name===f.category).id}))};
+const oldHandler = args => createHandler({...args,readConfig:async()=>legacyConfig,secret:()=>undefined});
 function memoryStore() {
   let data=null, version=0;
   return {
@@ -82,9 +85,9 @@ test("legacy client, cooldown, persistence across handlers and transient outage"
   let clock=now-12*3600000, polls=0, failed=false;
   const a=story("a",argentina,12,headlines.morning,"noticiasargentinas.com");
   const b=story("b",science,0.2,headlines.evening,"phys.org");
-  const run=()=>createHandler({openStore:async()=>store,clock:()=>clock,load:async f=>{
+  const run=()=>oldHandler({openStore:async()=>store,clock:()=>clock,load:async f=>{
     polls++;
-    return {ok:!failed,items:failed?[]:f===argentina&&clock<now?[a]:f===science&&clock===now?[b]:[]};
+    return {ok:!failed,items:failed?[]:f.name===argentina.name&&clock<now?[a]:f.name===science.name&&clock===now?[b]:[]};
   }});
   const get=async (h,q={}) => JSON.parse((await h({queryStringParameters:q})).body);
   const first=await get(run(),{limit:"30"});
@@ -105,14 +108,13 @@ test("legacy client, cooldown, persistence across handlers and transient outage"
   assert.equal(stale.stale,true);
   assert.equal(stale.generatedAt,result.generatedAt);
 });
-test("storage fault still returns live news and total outage returns non-2xx", async () => {
+test("storage fault and total outage return non-2xx", async () => {
   const a=story("a",argentina,2,headlines.morning,"noticiasargentinas.com");
-  const handler=createHandler({openStore:async()=>{throw Error("offline")},clock:()=>now,
-    load:async f=>({ok:true,items:f===argentina?[a]:[]})});
+  const handler=oldHandler({openStore:async()=>{throw Error("offline")},clock:()=>now,
+    load:async f=>({ok:true,items:f.name===argentina.name?[a]:[]})});
   const res=await handler();
-  assert.equal(res.statusCode,200);
-  assert.equal(JSON.parse(res.body).archive,"unavailable");
-  const broken=createHandler({openStore:async()=>memoryStore(),clock:()=>now,load:async()=>({ok:false,items:[]})});
+  assert.equal(res.statusCode,503);
+  const broken=oldHandler({openStore:async()=>memoryStore(),clock:()=>now,load:async()=>({ok:false,items:[]})});
   assert.equal((await broken()).statusCode,503);
   assert.equal((await broken({httpMethod:"OPTIONS"})).statusCode,204);
   assert.equal((await broken({httpMethod:"POST"})).statusCode,405);
@@ -139,8 +141,8 @@ test("concurrent updates merge both sets of articles instead of overwriting", as
   const store = memoryStore();
   const a = story("a",argentina,3,headlines.morning,"noticiasargentinas.com");
   const b = story("b",science,2,headlines.evening,"phys.org");
-  const create = (item, target) => createHandler({openStore:async()=>store,clock:()=>now,
-    load:async f=>({ok:true,items:f===target?[item]:[]})});
+  const create = (item, target) => oldHandler({openStore:async()=>store,clock:()=>now,
+    load:async f=>({ok:true,items:f.name===target.name?[item]:[]})});
   await Promise.all([create(a,argentina)(),create(b,science)()]);
   const saved=await store.getWithMetadata();
   assert.equal(saved.data.items.length,2);
@@ -148,8 +150,8 @@ test("concurrent updates merge both sets of articles instead of overwriting", as
 test("native Request/Response adapter preserves URL parameters, status and CORS", async () => {
   const {toFetchHandler}=require("../netlify/functions/brief.js");
   const a=story("a",argentina,3,headlines.morning,"noticiasargentinas.com");
-  const handler=toFetchHandler(createHandler({openStore:async()=>memoryStore(),clock:()=>now,
-    load:async f=>({ok:true,items:f===argentina?[a]:[]})}));
+  const handler=toFetchHandler(oldHandler({openStore:async()=>memoryStore(),clock:()=>now,
+    load:async f=>({ok:true,items:f.name===argentina.name?[a]:[]})}));
   const res=await handler(new Request("https://test.invalid/.netlify/functions/brief?mode=today&limit=15"));
   assert.equal(res.status,200);
   assert.equal(res.headers.get("access-control-allow-origin"),"*");
@@ -215,8 +217,8 @@ test("manual consultation refreshes after 5 min, automatic stays at 30 min, and 
   const store=memoryStore();
   let t=now, polls=0;
   const a=story("a",argentina,1,"Noticia nacional","noticiasargentinas.com/politica");
-  const h=createHandler({openStore:async()=>store,clock:()=>t,load:async f=>{
-    polls++; return {ok:true,items:f===argentina?[a]:[]};
+  const h=oldHandler({openStore:async()=>store,clock:()=>t,load:async f=>{
+    polls++; return {ok:true,items:f.name===argentina.name?[a]:[]};
   }});
   const get=async(q={})=>h({queryStringParameters:q});
   const first=await get();

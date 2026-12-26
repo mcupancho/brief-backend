@@ -1,0 +1,621 @@
+{
+  "revision": 0,
+  "categories": [
+    {
+      "id": "arg",
+      "name": "Actualidad argentina",
+      "priority": "high",
+      "widget": true
+    },
+    {
+      "id": "world",
+      "name": "Política internacional",
+      "priority": "high",
+      "widget": true
+    },
+    {
+      "id": "local",
+      "name": "Zona Norte",
+      "priority": "normal",
+      "widget": true
+    },
+    {
+      "id": "science",
+      "name": "Ciencia",
+      "priority": "normal",
+      "widget": true
+    },
+    {
+      "id": "space",
+      "name": "Exploración espacial",
+      "priority": "normal",
+      "widget": true
+    },
+    {
+      "id": "culture",
+      "name": "Música y cine",
+      "priority": "normal",
+      "widget": true
+    },
+    {
+      "id": "racing",
+      "name": "Automovilismo",
+      "priority": "normal",
+      "widget": true
+    },
+    {
+      "id": "sport",
+      "name": "Deportes",
+      "priority": "normal",
+      "widget": true
+    },
+    {
+      "id": "tech",
+      "name": "Tecnología",
+      "priority": "normal",
+      "widget": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "na",
+      "name": "Noticias Argentinas",
+      "categoryId": "arg",
+      "website": "https://noticiasargentinas.com/",
+      "url": "https://noticiasargentinas.com/rss.xml",
+      "kind": "rss",
+      "domains": [
+        "noticiasargentinas.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95,
+      "includePaths": [
+        "/politica/",
+        "/economia/",
+        "/sociedad/",
+        "/seguridad/",
+        "/policiales/",
+        "/judiciales/",
+        "/argentina/"
+      ]
+    },
+    {
+      "id": "vertigo",
+      "name": "Vértigo Diario",
+      "categoryId": "arg",
+      "website": "https://vertigodiario.com.ar/",
+      "url": "https://vertigodiario.com.ar/feed/",
+      "kind": "rss",
+      "domains": [
+        "vertigodiario.com.ar"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "infobae-ar",
+      "name": "Infobae · Argentina",
+      "categoryId": "arg",
+      "website": "https://www.infobae.com/politica/",
+      "url": "https://www.infobae.com/arc/outboundfeeds/news-sitemap2/category/politica/",
+      "kind": "sitemap",
+      "domains": [
+        "infobae.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95,
+      "includePaths": [
+        "/politica/",
+        "/sociedad/",
+        "/economia/",
+        "/judiciales/"
+      ],
+      "extraUrls": [
+        "https://www.infobae.com/arc/outboundfeeds/news-sitemap2/category/sociedad/",
+        "https://www.infobae.com/arc/outboundfeeds/news-sitemap2/category/economia/"
+      ],
+      "requireLocalPaths": [
+        "/sociedad/",
+        "/economia/",
+        "/judiciales/"
+      ]
+    },
+    {
+      "id": "lavoz",
+      "name": "La Voz del Interior",
+      "categoryId": "arg",
+      "website": "https://www.lavoz.com.ar/",
+      "url": "https://news.google.com/rss/search?q=site%3Alavoz.com.ar++when%3A3d&hl=es-419&gl=AR&ceid=AR%3Aes-419",
+      "kind": "search",
+      "domains": [
+        "lavoz.com.ar"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "pagina12",
+      "name": "Página/12",
+      "categoryId": "arg",
+      "website": "https://www.pagina12.com.ar/",
+      "url": "https://www.pagina12.com.ar/arc/outboundfeeds/breakingnews-sitemap.xml",
+      "kind": "sitemap",
+      "domains": [
+        "pagina12.com.ar"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "reuters",
+      "name": "Reuters",
+      "categoryId": "world",
+      "website": "https://www.reuters.com/world/",
+      "url": "https://news.google.com/rss/search?q=site%3Areuters.com%2Fworld++when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
+      "kind": "search",
+      "domains": [
+        "reuters.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "bbcworld",
+      "name": "BBC World",
+      "categoryId": "world",
+      "website": "https://www.bbc.com/news/world",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "kind": "rss",
+      "domains": [
+        "bbc.com",
+        "bbc.co.uk"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "ap",
+      "name": "AP",
+      "categoryId": "world",
+      "website": "https://apnews.com/",
+      "url": "https://news.google.com/rss/search?q=site%3Aapnews.com+%28world+OR+international+OR+diplomacy+OR+government+OR+election%29+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
+      "kind": "search",
+      "domains": [
+        "apnews.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "infobae-world",
+      "name": "Infobae · Mundo",
+      "categoryId": "world",
+      "website": "https://www.infobae.com/america/mundo/",
+      "url": "https://www.infobae.com/arc/outboundfeeds/news-sitemap2/category/america/mundo/",
+      "kind": "sitemap",
+      "domains": [
+        "infobae.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95,
+      "includePaths": [
+        "/america/mundo/"
+      ]
+    },
+    {
+      "id": "quepasa",
+      "name": "Qué Pasa Web",
+      "categoryId": "local",
+      "website": "https://www.quepasaweb.com.ar/",
+      "url": "https://www.quepasaweb.com.ar/category/zona-norte/feed/",
+      "kind": "rss",
+      "domains": [
+        "quepasaweb.com.ar"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95,
+      "legacyNames": [
+        "Qué Pasa Web – Zona Norte"
+      ]
+    },
+    {
+      "id": "infoban",
+      "name": "InfoBAN",
+      "categoryId": "local",
+      "website": "https://www.infoban.com.ar/",
+      "url": "https://www.infoban.com.ar/feed/",
+      "kind": "rss",
+      "domains": [
+        "infoban.com.ar"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "vivo",
+      "name": "Vivo San Isidro",
+      "categoryId": "local",
+      "website": "https://vivosanisidro.com/",
+      "url": "https://vivosanisidro.com/feed/",
+      "kind": "rss",
+      "domains": [
+        "vivosanisidro.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "zonanorte",
+      "name": "Zona Norte Hoy",
+      "categoryId": "local",
+      "website": "https://www.zonanortehoy.com/",
+      "url": "https://news.google.com/rss/search?q=site%3Azonanortehoy.com++when%3A3d&hl=es-419&gl=AR&ceid=AR%3Aes-419",
+      "kind": "search",
+      "domains": [
+        "zonanortehoy.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "phys",
+      "name": "Phys.org",
+      "categoryId": "science",
+      "website": "https://phys.org/",
+      "url": "https://news.google.com/rss/search?q=site%3Aphys.org++when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
+      "kind": "search",
+      "domains": [
+        "phys.org"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "sciam",
+      "name": "Scientific American",
+      "categoryId": "science",
+      "website": "https://www.scientificamerican.com/",
+      "url": "https://www.scientificamerican.com/platform/syndication/rss/",
+      "kind": "rss",
+      "domains": [
+        "scientificamerican.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "space",
+      "name": "Space.com",
+      "categoryId": "space",
+      "website": "https://www.space.com/",
+      "url": "https://www.space.com/feeds.xml",
+      "kind": "rss",
+      "domains": [
+        "space.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "categoryId": "space",
+      "website": "https://www.nasa.gov/",
+      "url": "https://www.nasa.gov/news-release/feed/",
+      "kind": "rss",
+      "domains": [
+        "nasa.gov"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95,
+      "legacyNames": [
+        "NASA Science"
+      ]
+    },
+    {
+      "id": "screenrant",
+      "name": "Screen Rant",
+      "categoryId": "culture",
+      "website": "https://screenrant.com/",
+      "url": "https://screenrant.com/feed/",
+      "kind": "rss",
+      "domains": [
+        "screenrant.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "espinof",
+      "name": "Espinof",
+      "categoryId": "culture",
+      "website": "https://www.espinof.com/",
+      "url": "https://www.espinof.com/index.xml",
+      "kind": "rss",
+      "domains": [
+        "espinof.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "indie",
+      "name": "Indie Hoy",
+      "categoryId": "culture",
+      "website": "https://indiehoy.com/",
+      "url": "https://indiehoy.com/feed/",
+      "kind": "rss",
+      "domains": [
+        "indiehoy.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "nme",
+      "name": "NME",
+      "categoryId": "culture",
+      "website": "https://www.nme.com/",
+      "url": "https://www.nme.com/feed",
+      "kind": "rss",
+      "domains": [
+        "nme.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "pitchfork",
+      "name": "Pitchfork",
+      "categoryId": "culture",
+      "website": "https://pitchfork.com/",
+      "url": "https://pitchfork.com/feed/feed-news/rss",
+      "kind": "rss",
+      "domains": [
+        "pitchfork.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "rolling",
+      "name": "Rolling Stone",
+      "categoryId": "culture",
+      "website": "https://es.rollingstone.com/",
+      "url": "https://news.google.com/rss/search?q=site%3Aes.rollingstone.com++when%3A3d&hl=es-419&gl=AR&ceid=AR%3Aes-419",
+      "kind": "search",
+      "domains": [
+        "es.rollingstone.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "therace",
+      "name": "The Race",
+      "categoryId": "racing",
+      "website": "https://www.the-race.com/",
+      "url": "https://www.the-race.com/category/formula-1/rss/",
+      "kind": "rss",
+      "domains": [
+        "the-race.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95,
+      "extraUrls": [
+        "https://www.the-race.com/category/indycar/rss/"
+      ],
+      "legacyNames": [
+        "The Race – Formula 1"
+      ]
+    },
+    {
+      "id": "racer",
+      "name": "RACER",
+      "categoryId": "racing",
+      "website": "https://racer.com/",
+      "url": "https://racer.com/category/indycar/feed",
+      "kind": "rss",
+      "domains": [
+        "racer.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "sportscar",
+      "name": "Sportscar365",
+      "categoryId": "racing",
+      "website": "https://sportscar365.com/",
+      "url": "https://sportscar365.com/feed/",
+      "kind": "rss",
+      "domains": [
+        "sportscar365.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "autosport",
+      "name": "Autosport",
+      "categoryId": "racing",
+      "website": "https://www.autosport.com/",
+      "url": "https://www.autosport.com/rss/google/",
+      "kind": "rss",
+      "domains": [
+        "autosport.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "racingnews",
+      "name": "RacingNews365",
+      "categoryId": "racing",
+      "website": "https://racingnews365.com/",
+      "url": "https://racingnews365.com/feed/news.xml",
+      "kind": "rss",
+      "domains": [
+        "racingnews365.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "ole",
+      "name": "Olé",
+      "categoryId": "sport",
+      "website": "https://www.ole.com.ar/",
+      "url": "https://news.google.com/rss/search?q=site%3Aole.com.ar++when%3A3d&hl=es-419&gl=AR&ceid=AR%3Aes-419",
+      "kind": "search",
+      "domains": [
+        "ole.com.ar"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "tyc",
+      "name": "TyC Sports",
+      "categoryId": "sport",
+      "website": "https://www.tycsports.com/",
+      "url": "https://news.google.com/rss/search?q=site%3Atycsports.com++when%3A3d&hl=es-419&gl=AR&ceid=AR%3Aes-419",
+      "kind": "search",
+      "domains": [
+        "tycsports.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "bbcsport",
+      "name": "BBC Sport",
+      "categoryId": "sport",
+      "website": "https://www.bbc.com/sport",
+      "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+      "kind": "rss",
+      "domains": [
+        "bbc.com",
+        "bbc.co.uk"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "espn",
+      "name": "ESPN",
+      "categoryId": "sport",
+      "website": "https://www.espn.com.ar/",
+      "url": "https://news.google.com/rss/search?q=site%3Aespn.com.ar++when%3A3d&hl=es-419&gl=AR&ceid=AR%3Aes-419",
+      "kind": "search",
+      "domains": [
+        "espn.com.ar"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "guardian",
+      "name": "The Guardian · Premier League",
+      "categoryId": "sport",
+      "website": "https://www.theguardian.com/football/premierleague/",
+      "url": "https://www.theguardian.com/football/premierleague/rss",
+      "kind": "rss",
+      "domains": [
+        "theguardian.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "ars",
+      "name": "Ars Technica",
+      "categoryId": "tech",
+      "website": "https://arstechnica.com/",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "kind": "rss",
+      "domains": [
+        "arstechnica.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "xataka",
+      "name": "Xataka",
+      "categoryId": "tech",
+      "website": "https://www.xataka.com/",
+      "url": "https://www.xataka.com/index.xml",
+      "kind": "rss",
+      "domains": [
+        "xataka.com"
+      ],
+      "enabled": true,
+      "language": "es",
+      "weight": 0.95
+    },
+    {
+      "id": "verge",
+      "name": "The Verge",
+      "categoryId": "tech",
+      "website": "https://www.theverge.com/",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "kind": "rss",
+      "domains": [
+        "theverge.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    },
+    {
+      "id": "wired",
+      "name": "Wired",
+      "categoryId": "tech",
+      "website": "https://www.wired.com/",
+      "url": "https://www.wired.com/feed/rss",
+      "kind": "rss",
+      "domains": [
+        "wired.com"
+      ],
+      "enabled": true,
+      "language": "en",
+      "weight": 0.95
+    }
+  ],
+  "radarEnabled": true
+}
